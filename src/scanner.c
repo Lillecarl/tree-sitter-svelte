@@ -549,9 +549,10 @@ static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
     }
 
     if (!found_as) {
+        // `{#each items}` has no `as`, so there's nothing special about it.
         lexer->mark_end(lexer);
     }
-    lexer->result_symbol = valid_symbols[SVELTE_RAW_TEXT_EACH] ? SVELTE_RAW_TEXT_EACH : SVELTE_RAW_TEXT;
+    lexer->result_symbol = found_as ? SVELTE_RAW_TEXT_EACH : SVELTE_RAW_TEXT;
     return true;
 }
 
