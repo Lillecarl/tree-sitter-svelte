@@ -141,7 +141,10 @@ export default grammar(HTML, {
       '}',
     ),
 
-    _else_if_tag: _ => tag(':', 'else if'),
+    _else_if_tag: _ => seq(
+      ':',
+      field('tag', alias(token.immediate(/else\s+if/), 'else if')),
+    ),
     else_if_start: $ => seq(
       '{',
       alias($._else_if_tag, $.block_tag),
@@ -200,8 +203,10 @@ export default grammar(HTML, {
     await_statement: $ => seq(
       $.await_start,
       repeat($._node),
-      optional($.then_block),
-      optional($.catch_block),
+      optional(choice(
+        seq($.then_block, optional($.catch_block)),
+        seq($.catch_block, optional($.then_block)),
+      )),
       $.await_end,
     ),
 
@@ -296,7 +301,7 @@ export default grammar(HTML, {
     debug_tag: $ => seq(
       '{',
       alias($._debug_tag, $.expression_tag),
-      $._tag_value,
+      optional(choice(/\s+/, $._tag_value)),
       '}',
     ),
 

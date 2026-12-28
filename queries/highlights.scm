@@ -16,6 +16,7 @@
 [
   "if"
   "else"
+  "else if"
   "then"
 ] @keyword.conditional
 
