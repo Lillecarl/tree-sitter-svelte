@@ -82,3 +82,34 @@ Each block without "as" but with words that start or end with it
     (text)
     (each_end
       (block_end_tag))))
+
+================================
+Each block with several nodes in its else block
+================================
+
+{#each items as item}{item}{:else}<p>a</p>b{c}{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (else_block
+      (else_start
+        (block_tag))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (text)
+      (expression
+        (svelte_raw_text)))
+    (each_end
+      (block_end_tag))))

@@ -198,7 +198,7 @@ export default grammar(HTML, {
     each_statement: $ => seq(
       $.each_start,
       repeat($._node),
-      optional(seq($.else_block, repeat($._node))),
+      optional($.else_block),
       $.each_end,
     ),
 
