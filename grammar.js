@@ -86,6 +86,30 @@ export default grammar(HTML, {
       ),
     ),
 
+    script_element: ($, original) => choice(
+      original,
+      alias($._self_closing_script_tag, $.self_closing_tag),
+    ),
+
+    _self_closing_script_tag: $ => seq(
+      '<',
+      alias($._script_start_tag_name, $.tag_name),
+      repeat($.attribute),
+      '/>',
+    ),
+
+    style_element: ($, original) => choice(
+      original,
+      alias($._self_closing_style_tag, $.self_closing_tag),
+    ),
+
+    _self_closing_style_tag: $ => seq(
+      '<',
+      alias($._style_start_tag_name, $.tag_name),
+      repeat($.attribute),
+      '/>',
+    ),
+
     // Svelte interpolations can occur anywhere inside quoted HTML attributes,
     // so we've got to modify `quoted_attribute_value`.
     quoted_attribute_value: $ => choice(
