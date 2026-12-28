@@ -108,9 +108,15 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
     }
 }
 
+// The characters of a JavaScript identifier. Component names are made of these
+// too.
+static inline bool is_javascript_word(int32_t c) {
+    return iswalnum(c) || c == '_' || c == '$' || (c >= 0x80 && !iswspace(c));
+}
+
 static String scan_tag_name(TSLexer *lexer) {
     String tag_name = array_new();
-    while (iswalnum(lexer->lookahead) || lexer->lookahead == '-' || lexer->lookahead == ':' ||
+    while (is_javascript_word(lexer->lookahead) || lexer->lookahead == '-' || lexer->lookahead == ':' ||
            lexer->lookahead == '.') {
         // In `tree-sitter-html`, this is where each character is uppercased,
         // but we're preserving the original case. Why?
@@ -285,10 +291,6 @@ static bool is_operand_keyword(const char *word) {
         }
     }
     return false;
-}
-
-static inline bool is_javascript_word(int32_t c) {
-    return iswalnum(c) || c == '_' || c == '$' || (c >= 0x80 && !iswspace(c));
 }
 
 // After consuming the opening slash of a JavaScript regular expression, call

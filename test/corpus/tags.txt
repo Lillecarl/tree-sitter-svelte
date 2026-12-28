@@ -1,0 +1,31 @@
+================================
+Component names with identifier characters
+================================
+
+<Output_1>a</Output_1>
+<Größe$2><b>a</b></Größe$2>
+<icons.arrow_up.Bold />
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name))))
