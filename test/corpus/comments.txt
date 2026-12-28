@@ -1,0 +1,77 @@
+================================
+Comments between attributes
+================================
+
+<div
+	// a "line" comment with {braces} and a >
+	class="a"
+	/* a block
+	   comment > */
+	id="b" /**/
+></div>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (comment)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (comment)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (comment))
+    (end_tag
+      (tag_name))))
+
+================================
+Comments in self-closing tags
+================================
+
+<Button /* why */ disabled /* because **/ />
+
+--------------------------------
+
+(document
+  (element
+    (self_closing_tag
+      (tag_name)
+      (comment)
+      (attribute
+        (attribute_name))
+      (comment))))
+
+================================
+Slashes in unquoted attribute values are not comments
+================================
+
+<a href=//example.com/a>a</a>
+<a href=/b/*c>b</a>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value)))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value)))
+    (text)
+    (end_tag
+      (tag_name))))
