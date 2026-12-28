@@ -1,0 +1,52 @@
+================================
+Script with an end tag that isn't one
+================================
+
+<script lang="ts">
+	// no `</script` here, and no </scripts> or <</script_
+	const a = 1;
+</script>
+<p>hi</p>
+
+--------------------------------
+
+(document
+  (script_element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (raw_text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+Script and style with a "<" before the end tag, or a space in it
+================================
+
+<script>a <</script>
+<style>a <</style >
+
+--------------------------------
+
+(document
+  (script_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name)))
+  (style_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name))))
