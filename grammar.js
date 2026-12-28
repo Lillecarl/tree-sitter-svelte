@@ -119,6 +119,7 @@ export default grammar(HTML, {
           )),
         ),
         alias($.expression, $.attribute_name),
+        $.attach_tag,
       ),
     ),
 
@@ -293,6 +294,14 @@ export default grammar(HTML, {
     render_tag: $ => seq(
       '{',
       alias($._render_tag, $.expression_tag),
+      $._tag_value,
+      '}',
+    ),
+
+    _attach_tag: _ => tag('@', 'attach'),
+    attach_tag: $ => seq(
+      '{',
+      alias($._attach_tag, $.expression_tag),
       $._tag_value,
       '}',
     ),
