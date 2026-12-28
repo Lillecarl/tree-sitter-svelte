@@ -77,6 +77,15 @@
           ]
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "STRING",
+            "value": "&"
+          },
+          "named": true,
+          "value": "text"
+        },
+        {
           "type": "SYMBOL",
           "name": "if_statement"
         },
@@ -515,8 +524,40 @@
       ]
     },
     "text": {
-      "type": "PATTERN",
-      "value": "[^<>{}&\\s]([^<>{}&]*[^<>{}&\\s])?"
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^<{&\\s]|&[^<{&a-zA-Z#\\s]"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "REPEAT",
+                    "content": {
+                      "type": "PATTERN",
+                      "value": "[^<{&]|&[^<{&a-zA-Z#]"
+                    }
+                  },
+                  {
+                    "type": "PATTERN",
+                    "value": "[^<{&\\s]|&[^<{&a-zA-Z#\\s]"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "_single_quoted_attribute_value": {
       "type": "REPEAT1",
