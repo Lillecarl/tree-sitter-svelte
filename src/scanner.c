@@ -393,6 +393,18 @@ static bool scan_svelte_raw_text_snippet(TSLexer *lexer) {
     return false;
 }
 
+static inline bool is_javascript_word(int32_t c) {
+    return iswalnum(c) || c == '_' || c == '$' || c == '.';
+}
+
+// Advance past the rest of a word or of a member expression, so that the `as` in
+// `canvas` or `order.as` isn't a keyword.
+static void skip_javascript_word(TSLexer *lexer) {
+    while (is_javascript_word(lexer->lookahead)) {
+        advance(lexer);
+    }
+}
+
 static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
@@ -468,6 +480,8 @@ static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
             case '}':
                 if (brace_level == 0) {
                     lexer->mark_end(lexer);
+                    // `{#each items}` has no `as`, so there's nothing special about it.
+                    lexer->result_symbol = SVELTE_RAW_TEXT;
                     return advanced_once;
                 }
                 advance(lexer);
@@ -492,6 +506,7 @@ static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
                             return advanced_once;
                         }
                     }
+                    skip_javascript_word(lexer);
                 } else {
                     advance(lexer);
                     advanced_once = true;
@@ -499,7 +514,11 @@ static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
                 break;
 
             default:
-                advance(lexer);
+                if (is_javascript_word(lexer->lookahead)) {
+                    skip_javascript_word(lexer);
+                } else {
+                    advance(lexer);
+                }
                 advanced_once = true;
                 break;
         }
