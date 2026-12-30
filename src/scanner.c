@@ -611,8 +611,26 @@ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
     return true;
 }
 
-static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
+// Scans what a slash can start inside a tag: `/>`, or a JavaScript comment
+// between the attributes.
+static bool scan_slash_in_tag(Scanner *scanner, TSLexer *lexer) {
     advance(lexer);
+    if (lexer->lookahead == '*') {
+        if (!scan_javascript_block_comment(lexer)) {
+            return false;
+        }
+        lexer->mark_end(lexer);
+        lexer->result_symbol = COMMENT;
+        return true;
+    }
+    if (lexer->lookahead == '/') {
+        while (!lexer->eof(lexer) && lexer->lookahead != '\n' && lexer->lookahead != '\r') {
+            advance(lexer);
+        }
+        lexer->mark_end(lexer);
+        lexer->result_symbol = COMMENT;
+        return true;
+    }
     if (lexer->lookahead == '>') {
         advance(lexer);
         if (scanner->tags.size > 0) {
@@ -665,7 +683,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
         case '/':
             if (valid_symbols[SELF_CLOSING_TAG_DELIMITER]) {
-                return scan_self_closing_tag_delimiter(scanner, lexer);
+                return scan_slash_in_tag(scanner, lexer);
             }
             break;
 
