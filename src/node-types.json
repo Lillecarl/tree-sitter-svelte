@@ -74,6 +74,25 @@
     ]
   },
   {
+    "type": "attach_tag",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "expression_tag",
+          "named": true
+        },
+        {
+          "type": "svelte_raw_text",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "attribute",
     "named": true,
     "fields": {},
@@ -81,6 +100,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "attach_tag",
+          "named": true
+        },
         {
           "type": "attribute_name",
           "named": true
@@ -622,6 +645,10 @@
         "required": true,
         "types": [
           {
+            "type": "attach",
+            "named": false
+          },
+          {
             "type": "const",
             "named": false
           },
@@ -840,6 +867,10 @@
           "named": true
         },
         {
+          "type": "self_closing_tag",
+          "named": true
+        },
+        {
           "type": "start_tag",
           "named": true
         }
@@ -883,7 +914,18 @@
   {
     "type": "snippet_start",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "svelte_raw_text",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,
@@ -959,6 +1001,10 @@
         },
         {
           "type": "raw_text",
+          "named": true
+        },
+        {
+          "type": "self_closing_tag",
           "named": true
         },
         {
@@ -1064,6 +1110,10 @@
   },
   {
     "type": "as",
+    "named": false
+  },
+  {
+    "type": "attach",
     "named": false
   },
   {

@@ -1,0 +1,77 @@
+================================
+Else if (with other whitespace)
+================================
+
+{#if a}1{:else   if b}2{:else
+	if c}3{:else }4{/if}
+
+--------------------------------
+
+(document
+  (if_statement
+    (if_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (else_if_block
+      (else_if_start
+        (block_tag)
+        (svelte_raw_text))
+      (text))
+    (else_if_block
+      (else_if_start
+        (block_tag)
+        (svelte_raw_text))
+      (text))
+    (else_block
+      (else_start
+        (block_tag))
+      (text))
+    (if_end
+      (block_end_tag))))
+
+================================
+Await (with the catch block first)
+================================
+
+{#await promise}1{:catch error}2{:then value}3{/await}
+
+--------------------------------
+
+(document
+  (await_statement
+    (await_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (catch_block
+      (catch_start
+        (block_tag)
+        (svelte_raw_text))
+      (text))
+    (then_block
+      (then_start
+        (block_tag)
+        (svelte_raw_text))
+      (text))
+    (await_end
+      (block_end_tag))))
+
+================================
+@debug (without arguments)
+================================
+
+{@debug}
+{@debug }
+{@debug a, b}
+
+--------------------------------
+
+(document
+  (debug_tag
+    (expression_tag))
+  (debug_tag
+    (expression_tag))
+  (debug_tag
+    (expression_tag)
+    (svelte_raw_text)))

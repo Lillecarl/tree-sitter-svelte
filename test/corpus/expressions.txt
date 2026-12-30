@@ -1,0 +1,268 @@
+================================
+Regular expression with a brace
+================================
+
+{value.replace(/[}]/g, '')}
+<b>{/* first */ /}/.test(value)}</b>
+
+--------------------------------
+
+(document
+  (expression
+    (svelte_raw_text))
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Regular expression with quotes
+================================
+
+{value.replace(/"/g, '')}
+{value.replace(/`/g, '')}
+<b>{value.replace(/[/'}]/g, '')}</b>
+
+--------------------------------
+
+(document
+  (expression
+    (svelte_raw_text))
+  (expression
+    (svelte_raw_text))
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Regular expression after an arrow or a keyword
+================================
+
+<b onclick={() => /}/.test(value)}>{(() => { return /\/}/ })()}</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (expression
+          (svelte_raw_text))))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Division is not a regular expression
+================================
+
+<b>{a / 2} it's {b++ / 2} it's {c[0] / 2} it's {o.return / 2} it's {n! / 2} it's</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+Leading comments
+================================
+
+<b>{/* } */ value}</b>
+<b>{// }
+	value}</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Regular expression at the start of an attribute or a tag
+================================
+
+<b class={/[}]/.test(value)}>{@html /[}]/.exec(value)}</b>
+{#if /[}]/.test(value)}{/if}
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (expression
+          (svelte_raw_text))))
+    (html_tag
+      (expression_tag)
+      (svelte_raw_text))
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (if_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (if_end
+      (block_end_tag))))
+
+================================
+Regular expression inside a template string
+================================
+
+<b>{`${value.replace(/`/, '')}`}</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Comment inside a template string expression
+================================
+
+<b>{`${/* ` */ value}`}</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Division after words that look like a keyword
+================================
+
+<b>{of / 2} it's {this.#in / 2} it's</b>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+No-break spaces around a keyword
+================================
+
+<b>{typeof /}/}</b>
+{#each a as b}{b}{/each}
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name)))
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (each_end
+      (block_end_tag))))
+
+================================
+Each block with a word that ends in "as"
+================================
+
+{#each { canvas : 1 }.b as c}{c}{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (each_end
+      (block_end_tag))))
+
+================================
+Each block with "as" inside brackets
+================================
+
+{#each a.map((b) => ({ c: b as D })) as e (e as F)}{e}{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (each_end
+      (block_end_tag))))

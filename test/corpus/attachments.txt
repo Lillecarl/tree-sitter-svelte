@@ -1,0 +1,153 @@
+================================
+@attach
+================================
+
+<div {@attach tooltip}>...</div>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+@attach (on a component and a self-closing tag)
+================================
+
+<Button {@attach enabled && tooltip(content)} />
+<input bind:value {@attach focus} type="text">
+
+--------------------------------
+
+(document
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))))
+
+================================
+@attach (inline function)
+================================
+
+<canvas
+	width={32}
+	{@attach (canvas) => {
+		const context = canvas.getContext('2d');
+		return () => { /* } */ };
+	}}
+></canvas>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (expression
+          (svelte_raw_text)))
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text))))
+    (end_tag
+      (tag_name))))
+
+================================
+@attach (several on one element)
+================================
+
+<div {@attach (node) => {}} {@attach other} class="a"></div>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text)))
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+================================
+@attach (with whitespace)
+================================
+
+<div { @attach
+	tooltip }></div>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attach_tag
+          (expression_tag)
+          (svelte_raw_text))))
+    (end_tag
+      (tag_name))))
+
+================================
+@attach (in the head)
+================================
+
+<svelte:head>
+	<script {@attach load}></script>
+</svelte:head>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (script_element
+      (start_tag
+        (tag_name)
+        (attribute
+          (attach_tag
+            (expression_tag)
+            (svelte_raw_text))))
+      (raw_text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))

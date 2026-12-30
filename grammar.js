@@ -33,6 +33,7 @@ export default grammar(HTML, {
     $.svelte_raw_text,
     $.svelte_raw_text_each,
     $.svelte_raw_text_snippet_arguments,
+    $.svelte_raw_text_snippet_type_parameters,
     '@',
     '#',
     '/',
@@ -51,6 +52,7 @@ export default grammar(HTML, {
   rules: {
     _node: ($, original) => choice(
       original,
+      alias('&', $.text),
 
       $.if_statement,
       $.each_statement,
@@ -82,6 +84,30 @@ export default grammar(HTML, {
         // …or an expression.
         $.expression,
       ),
+    ),
+
+    script_element: ($, original) => choice(
+      original,
+      alias($._self_closing_script_tag, $.self_closing_tag),
+    ),
+
+    _self_closing_script_tag: $ => seq(
+      '<',
+      alias($._script_start_tag_name, $.tag_name),
+      repeat($.attribute),
+      '/>',
+    ),
+
+    style_element: ($, original) => choice(
+      original,
+      alias($._self_closing_style_tag, $.self_closing_tag),
+    ),
+
+    _self_closing_style_tag: $ => seq(
+      '<',
+      alias($._style_start_tag_name, $.tag_name),
+      repeat($.attribute),
+      '/>',
     ),
 
     // Svelte interpolations can occur anywhere inside quoted HTML attributes,
@@ -119,6 +145,7 @@ export default grammar(HTML, {
           )),
         ),
         alias($.expression, $.attribute_name),
+        $.attach_tag,
       ),
     ),
 
@@ -138,7 +165,10 @@ export default grammar(HTML, {
       '}',
     ),
 
-    _else_if_tag: _ => tag(':', 'else if'),
+    _else_if_tag: _ => seq(
+      ':',
+      field('tag', alias(token.immediate(/else\s+if/), 'else if')),
+    ),
     else_if_start: $ => seq(
       '{',
       alias($._else_if_tag, $.block_tag),
@@ -197,8 +227,10 @@ export default grammar(HTML, {
     await_statement: $ => seq(
       $.await_start,
       repeat($._node),
-      optional($.then_block),
-      optional($.catch_block),
+      optional(choice(
+        seq($.then_block, optional($.catch_block)),
+        seq($.catch_block, optional($.then_block)),
+      )),
       $.await_end,
     ),
 
@@ -249,7 +281,15 @@ export default grammar(HTML, {
     snippet_start: $ => seq(
       '{',
       alias($._snippet_start_tag, $.block_start_tag),
-      alias(/[a-zA-Z$_][a-zA-Z0-9_]*/, $.snippet_name),
+      alias(/[\p{ID_Start}$_][\p{ID_Continue}$\u200c\u200d]*/, $.snippet_name),
+      optional(seq(
+        '<',
+        field(
+          'type_parameters',
+          alias($.svelte_raw_text_snippet_type_parameters, $.svelte_raw_text),
+        ),
+        '>',
+      )),
       '(',
       optional(
         alias($.svelte_raw_text_snippet_arguments, $.svelte_raw_text),
@@ -285,7 +325,7 @@ export default grammar(HTML, {
     debug_tag: $ => seq(
       '{',
       alias($._debug_tag, $.expression_tag),
-      $._tag_value,
+      optional(choice(/\s+/, $._tag_value)),
       '}',
     ),
 
@@ -297,11 +337,25 @@ export default grammar(HTML, {
       '}',
     ),
 
+    _attach_tag: _ => tag('@', 'attach'),
+    attach_tag: $ => seq(
+      '{',
+      alias($._attach_tag, $.expression_tag),
+      $._tag_value,
+      '}',
+    ),
+
     attribute_name: _ => /[^<>{}"'/=\s]+/,
 
     attribute_value: _ => /[^<>{}"'=\s]+/,
 
-    text: _ => /[^<>{}&\s]([^<>{}&]*[^<>{}&\s])?/,
+    // Only `<` and `{` end a text. An ampersand is part of it unless it could
+    // start an entity.
+    text: _ => {
+      const inner = /[^<{&]|&+[^<{&a-zA-Z#]/;
+      const edge = /[^<{&\s]|&+[^<{&a-zA-Z#\s]/;
+      return token(seq(edge, optional(seq(repeat(inner), edge))));
+    },
   },
 });
 

@@ -8,6 +8,7 @@
   "html"
   "snippet"
   "render"
+  "attach"
 ] @keyword
 
 "const" @type.qualifier
@@ -15,6 +16,7 @@
 [
   "if"
   "else"
+  "else if"
   "then"
 ] @keyword.conditional
 

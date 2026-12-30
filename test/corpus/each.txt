@@ -1,0 +1,118 @@
+================================
+Each block without "as"
+================================
+
+{#each items}<p>hi</p>{/each}
+{#each { length: 8 }}x{:else}y{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (each_end
+      (block_end_tag)))
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (else_block
+      (else_start
+        (block_tag))
+      (text))
+    (each_end
+      (block_end_tag))))
+
+================================
+Each block without "as" but with an index
+================================
+
+{#each { length: 8 }, rank}
+	{#each [1, 2], i}{rank + i}{/each}
+{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (each_statement
+      (each_start
+        (block_start_tag)
+        (svelte_raw_text))
+      (expression
+        (svelte_raw_text))
+      (each_end
+        (block_end_tag)))
+    (each_end
+      (block_end_tag))))
+
+================================
+Each block without "as" but with words that start or end with it
+================================
+
+{#each assets.canvas}x{/each}
+{#each order.as}x{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (each_end
+      (block_end_tag)))
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (each_end
+      (block_end_tag))))
+
+================================
+Each block without as, after a word that ends in it
+================================
+
+{#each canvas }x{/each}
+{#each order.as }x{/each}
+{#each canvas ?? [], i}{i}{/each}
+
+--------------------------------
+
+(document
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (each_end
+      (block_end_tag)))
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (text)
+    (each_end
+      (block_end_tag)))
+  (each_statement
+    (each_start
+      (block_start_tag)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (each_end
+      (block_end_tag))))
