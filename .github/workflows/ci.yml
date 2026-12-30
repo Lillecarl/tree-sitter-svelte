@@ -35,42 +35,26 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: sveltejs/svelte
-          ref: 0332abbd83f3edd2831c1ca8c2b19ff2aa22da60
+          ref: 3e8a773097f65885f6d8a9e7e006b4ac0663529c
           path: examples/svelte
-          sparse-checkout: |-
-            packages/svelte/tests/
-            documentation/examples/
-            sites/svelte.dev/src/
+          sparse-checkout: packages/svelte/tests/
 
       - name: Parse examples
         uses: tree-sitter/parse-action@v5
         with:
           files: |-
             examples/svelte/**/*.svelte
-            !examples/svelte/packages/svelte/tests/parser-legacy/samples/implicitly-closed-li-block/input.svelte
-            !examples/svelte/packages/svelte/tests/parser-legacy/samples/no-error-if-before-closing/input.svelte
             !examples/svelte/packages/svelte/tests/parser-legacy/samples/textarea-end-tag/input.svelte
-            !examples/svelte/packages/svelte/tests/preprocess/samples/script-self-closing/input.svelte
-            !examples/svelte/packages/svelte/tests/preprocess/samples/style-self-closing/input.svelte
-            !examples/svelte/packages/svelte/tests/compiler-errors/samples/runes-invalid-each-binding/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/await-catch-no-expression/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/binding-input-checkbox-with-event-in-each/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/each-block-deconflict-name-context/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/each-block-scope-shadow-self/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/escape-template-literals/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/event-handler-removal/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/store-each-binding/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/store-each-binding-deep/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/store-each-binding-destructuring/main.svelte
-            !examples/svelte/packages/svelte/tests/runtime-legacy/samples/unchanged-expression-escape/main.svelte
           invalid-files: |-
             examples/svelte/packages/svelte/tests/compiler-errors/**/*
+            examples/svelte/packages/svelte/tests/parser-legacy/samples/implicitly-closed-li-block/input.svelte
+            examples/svelte/packages/svelte/tests/parser-legacy/samples/loose-*/input.svelte
+            examples/svelte/packages/svelte/tests/parser-modern/samples/loose-*/input.svelte
+            examples/svelte/packages/svelte/tests/migrate/samples/impossible-migrate-with-errors/*.svelte
             examples/svelte/packages/svelte/tests/validator/samples/attribute-expected-equals/input.svelte
             examples/svelte/packages/svelte/tests/validator/samples/attribute-invalid-name/input.svelte
             examples/svelte/packages/svelte/tests/validator/samples/html-block-in-attribute/input.svelte
             examples/svelte/packages/svelte/tests/validator/samples/logic-block-in-attribute/input.svelte
-            examples/svelte/packages/svelte/tests/runtime-runes/samples/each-updates-6/main.svelte
-            examples/svelte/packages/svelte/tests/runtime-runes/samples/each-updates-7/main.svelte
 
   query:
     name: Validate queries
