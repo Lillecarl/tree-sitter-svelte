@@ -322,12 +322,23 @@ static bool scan_raw_text(Scanner *scanner, TSLexer *lexer) {
     while (lexer->lookahead) {
         if ((char)towupper(lexer->lookahead) == end_delimiter[delimiter_index]) {
             delimiter_index++;
-            if (delimiter_index == strlen(end_delimiter)) {
-                break;
-            }
             advance(lexer);
-        } else {
+            if (delimiter_index == strlen(end_delimiter)) {
+                // Only whitespace can be between the name and the `>`.
+                while (iswspace(lexer->lookahead)) {
+                    advance(lexer);
+                }
+                if (lexer->eof(lexer) || lexer->lookahead == '>') {
+                    break;
+                }
+                delimiter_index = 0;
+                lexer->mark_end(lexer);
+            }
+        } else if (delimiter_index > 0) {
+            // Look at this character again: it can start the delimiter.
             delimiter_index = 0;
+            lexer->mark_end(lexer);
+        } else {
             advance(lexer);
             lexer->mark_end(lexer);
         }
