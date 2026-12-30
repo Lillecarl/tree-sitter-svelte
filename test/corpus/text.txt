@@ -1,0 +1,108 @@
+================================
+Text with an ampersand
+================================
+
+<p>this & that &amp; those &lt; 1 &1</p>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+Text with an ampersand at its edges
+================================
+
+<p>& a &</p>
+<p>a && b &{c}</p>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (expression
+      (svelte_raw_text))
+    (end_tag
+      (tag_name))))
+
+================================
+Text with a closing brace
+================================
+
+<p>a } b {c}}</p>
+<code>}</code>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (expression
+      (svelte_raw_text))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+Text with a greater-than sign
+================================
+
+<p>a > b => c</p>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+Text with several ampersands
+================================
+
+<p>a && b &&amp; c</p>
+
+--------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name))))

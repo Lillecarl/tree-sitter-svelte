@@ -51,6 +51,7 @@ export default grammar(HTML, {
   rules: {
     _node: ($, original) => choice(
       original,
+      alias('&', $.text),
 
       $.if_statement,
       $.each_statement,
@@ -301,7 +302,13 @@ export default grammar(HTML, {
 
     attribute_value: _ => /[^<>{}"'=\s]+/,
 
-    text: _ => /[^<>{}&\s]([^<>{}&]*[^<>{}&\s])?/,
+    // Only `<` and `{` end a text. An ampersand is part of it unless it could
+    // start an entity.
+    text: _ => {
+      const inner = /[^<{&]|&+[^<{&a-zA-Z#]/;
+      const edge = /[^<{&\s]|&+[^<{&a-zA-Z#\s]/;
+      return token(seq(edge, optional(seq(repeat(inner), edge))));
+    },
   },
 });
 
