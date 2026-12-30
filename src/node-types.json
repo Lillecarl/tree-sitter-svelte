@@ -883,7 +883,18 @@
   {
     "type": "snippet_start",
     "named": true,
-    "fields": {},
+    "fields": {
+      "type_parameters": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "svelte_raw_text",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": true,
       "required": true,

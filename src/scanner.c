@@ -16,6 +16,7 @@ enum TokenType {
     SVELTE_RAW_TEXT,
     SVELTE_RAW_TEXT_EACH,
     SVELTE_RAW_TEXT_SNIPPET_ARGUMENTS,
+    SVELTE_RAW_TEXT_SNIPPET_TYPE_PARAMETERS,
     AT,
     HASH,
     SLASH,
@@ -393,6 +394,58 @@ static bool scan_svelte_raw_text_snippet(TSLexer *lexer) {
     return false;
 }
 
+// Consumes the type parameters of a `#snippet` definition, up to the `>` that
+// closes them. The `>` of an arrow in a function type doesn't close anything.
+static bool scan_svelte_raw_text_snippet_type_parameters(TSLexer *lexer) {
+    while (iswspace(lexer->lookahead)) {
+        skip(lexer);
+    }
+    if (lexer->lookahead == '>') {
+        return false;
+    }
+    unsigned level = 0;
+    while (!lexer->eof(lexer)) {
+        switch (lexer->lookahead) {
+            case '/':
+                advance(lexer);
+                if (lexer->lookahead == '*') {
+                    scan_javascript_block_comment(lexer);
+                } else if (lexer->lookahead == '/') {
+                    scan_javascript_line_comment(lexer);
+                }
+                continue;
+            case '"':
+            case '\'':
+                scan_javascript_quoted_string(lexer, lexer->lookahead);
+                continue;
+            case '`':
+                scan_javascript_template_string(lexer);
+                continue;
+            case '=':
+                advance(lexer);
+                if (lexer->lookahead == '>') {
+                    advance(lexer);
+                }
+                continue;
+            case '<':
+                level++;
+                break;
+            case '>':
+                if (level == 0) {
+                    lexer->mark_end(lexer);
+                    lexer->result_symbol = SVELTE_RAW_TEXT_SNIPPET_TYPE_PARAMETERS;
+                    return true;
+                }
+                level--;
+                break;
+            default:
+                break;
+        }
+        advance(lexer);
+    }
+    return false;
+}
+
 static bool scan_svelte_raw_text(TSLexer *lexer, const bool *valid_symbols) {
     while (iswspace(lexer->lookahead)) {
         skip(lexer);
@@ -631,6 +684,10 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
     if (valid_symbols[SVELTE_RAW_TEXT_SNIPPET_ARGUMENTS]) {
         return scan_svelte_raw_text_snippet(lexer);
+    }
+
+    if (valid_symbols[SVELTE_RAW_TEXT_SNIPPET_TYPE_PARAMETERS]) {
+        return scan_svelte_raw_text_snippet_type_parameters(lexer);
     }
 
     if (valid_symbols[SVELTE_RAW_TEXT] || valid_symbols[SVELTE_RAW_TEXT_EACH]) {

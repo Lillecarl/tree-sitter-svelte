@@ -1,0 +1,71 @@
+================================
+Snippet (with a type parameter)
+================================
+
+{#snippet choice<T extends number>(value: T, set: (value: T) => void)}{value}{/snippet}
+
+--------------------------------
+
+(document
+  (snippet_statement
+    (snippet_start
+      (block_start_tag)
+      (snippet_name)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (expression
+      (svelte_raw_text))
+    (snippet_end
+      (block_end_tag))))
+
+================================
+Snippet (with nested type parameters)
+================================
+
+{#snippet table <T, U extends Map<string, Array<T>> = Map<string, T[]>> (rows: U)}{/snippet}
+
+--------------------------------
+
+(document
+  (snippet_statement
+    (snippet_start
+      (block_start_tag)
+      (snippet_name)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (snippet_end
+      (block_end_tag))))
+
+================================
+Snippet (with arrows, strings and comments in type parameters)
+================================
+
+{#snippet row<T extends { get: () => void } /* > */, K extends '>' | `>`>(item: T, key: K)}{/snippet}
+
+--------------------------------
+
+(document
+  (snippet_statement
+    (snippet_start
+      (block_start_tag)
+      (snippet_name)
+      (svelte_raw_text)
+      (svelte_raw_text))
+    (snippet_end
+      (block_end_tag))))
+
+================================
+Snippet (with a name outside ASCII or with a dollar sign)
+================================
+
+{#snippet größe$2()}{/snippet}
+
+--------------------------------
+
+(document
+  (snippet_statement
+    (snippet_start
+      (block_start_tag)
+      (snippet_name))
+    (snippet_end
+      (block_end_tag))))

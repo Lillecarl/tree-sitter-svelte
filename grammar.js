@@ -33,6 +33,7 @@ export default grammar(HTML, {
     $.svelte_raw_text,
     $.svelte_raw_text_each,
     $.svelte_raw_text_snippet_arguments,
+    $.svelte_raw_text_snippet_type_parameters,
     '@',
     '#',
     '/',
@@ -249,7 +250,15 @@ export default grammar(HTML, {
     snippet_start: $ => seq(
       '{',
       alias($._snippet_start_tag, $.block_start_tag),
-      alias(/[a-zA-Z$_][a-zA-Z0-9_]*/, $.snippet_name),
+      alias(/[\p{ID_Start}$_][\p{ID_Continue}$\u200c\u200d]*/, $.snippet_name),
+      optional(seq(
+        '<',
+        field(
+          'type_parameters',
+          alias($.svelte_raw_text_snippet_type_parameters, $.svelte_raw_text),
+        ),
+        '>',
+      )),
       '(',
       optional(
         alias($.svelte_raw_text_snippet_arguments, $.svelte_raw_text),
